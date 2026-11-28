@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-and-build:
+    name: Verify & Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript typecheck
+        run: npx tsc --noEmit
+
+      - name: Run Vitest unit & benchmark suite
+        run: npm test
+
+      - name: Build Chrome/Edge MV3 extension
+        run: npm run build
+
+      - name: Validate Manifest V3 dist bundle
+        run: |
+          node -e '
+            const fs = require("fs");
+            const manifest = JSON.parse(fs.readFileSync("dist/manifest.json", "utf8"));
+            if (manifest.manifest_version !== 3) throw new Error("Expected Manifest V3");
+            const requiredFiles = [
+              "dist/history.html",
+              "dist/sidepanel.html",
+              "dist/background.js",
+              "dist/content.js",
+              "dist/icons/icon-16.png",
+              "dist/icons/icon-32.png",
+              "dist/icons/icon-48.png",
+              "dist/icons/icon-128.png"
+            ];
+            for (const f of requiredFiles) {
+              if (!fs.existsSync(f) || fs.statSync(f).size === 0) {
+                throw new Error("Missing or empty build artifact: " + f);
+              }
+            }
+            const contentJs = fs.readFileSync("dist/content.js", "utf8");
+            if (/^\s*import\s+/m.test(contentJs)) {
+              throw new Error("content.js must be self-contained IIFE without top-level imports");
+            }
+            console.log("MV3 bundle check passed!");
+          '

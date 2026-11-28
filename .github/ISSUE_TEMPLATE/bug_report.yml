@@ -1,0 +1,55 @@
+name: Bug Report / 问题反馈
+description: Report a bug, UI glitch, or search issue / 反馈功能异常、界面问题或检索不准
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report an issue! / 感谢反馈问题，请简要填写以下信息以便快速定位。
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Bug Description / 问题描述
+      description: Clear and concise description of what went wrong. / 简要描述发生了什么异常。
+      placeholder: e.g. Searching relative dates in Side Panel returns empty results...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Entry Mode / 触发入口
+      options:
+        - Fullpage Workspace (Ctrl + H / 全屏历史工作台)
+        - Companion Side Panel (Alt + H / 右侧伴随侧边栏)
+        - Background Sync / Content Summary (后台同步与摘要提取)
+        - Settings & Takeout Import (配置抽屉与归档导入)
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Browser & OS / 浏览器与系统环境
+      placeholder: e.g. Chrome 132 / Edge 132 on Windows 11
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce / 复现步骤
+      value: |
+        1. Open ...
+        2. Enter query ...
+        3. See error ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Screenshots or Console Logs / 截图或控制台报错（可选）
+      description: Paste any DevTools console error messages or screenshots here.

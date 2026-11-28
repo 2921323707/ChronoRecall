@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: English Documentation (README)
+    url: https://github.com/2921323707/ChronoRecall/blob/main/README.md
+    about: Check installation & usage instructions first.
+  - name: 简体中文文档 (README.zh-CN)
+    url: https://github.com/2921323707/ChronoRecall/blob/main/README.zh-CN.md
+    about: 提交前可先查阅中文安装与使用说明。
