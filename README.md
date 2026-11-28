@@ -9,6 +9,7 @@
   <p>
     <a href="./README.md"><img src="https://img.shields.io/badge/Language-English-136DEC?style=for-the-badge" alt="English" /></a>
     <a href="./README.zh-CN.md"><img src="https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-64748B?style=for-the-badge" alt="简体中文" /></a>
+    <a href="https://gitee.com/julian-chen/chrono-recall"><img src="https://img.shields.io/badge/Mirror-Gitee-C71D23?style=for-the-badge" alt="Gitee Mirror" /></a>
   </p>
 </div>
 
@@ -31,7 +32,7 @@ ChronoRecall is a lightweight, clean, local-first browser utility for natural la
 
 ### Option 1: Pre-built Package (Recommended)
 
-1. Go to [**Releases**](https://github.com/2921323707/ChronoRecall/releases) and download `ChronoRecall-v1.1.0-chrome-edge.zip`, then unzip it to a local folder.
+1. Download `ChronoRecall-v1.1.0-chrome-edge.zip` from [**GitHub Releases**](https://github.com/2921323707/ChronoRecall/releases) (or [**Gitee Releases**](https://gitee.com/julian-chen/chrono-recall/releases) for mainland China) and unzip it to a local folder.
 2. Open `chrome://extensions/` in Chrome (or `edge://extensions/` in Edge).
 3. Enable **Developer mode**, click **Load unpacked**, and select the unzipped folder.
 
@@ -39,6 +40,7 @@ ChronoRecall is a lightweight, clean, local-first browser utility for natural la
 
 ```bash
 git clone https://github.com/2921323707/ChronoRecall.git
+# Or via Gitee mirror: git clone https://gitee.com/julian-chen/chrono-recall.git
 cd ChronoRecall
 npm install
 npm run build

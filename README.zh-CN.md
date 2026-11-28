@@ -9,6 +9,7 @@
   <p>
     <a href="./README.md"><img src="https://img.shields.io/badge/Language-English-64748B?style=for-the-badge" alt="English" /></a>
     <a href="./README.zh-CN.md"><img src="https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-136DEC?style=for-the-badge" alt="简体中文" /></a>
+    <a href="https://gitee.com/julian-chen/chrono-recall"><img src="https://img.shields.io/badge/%E5%9B%BD%E5%86%85%E9%95%9C%E5%83%8F-Gitee-C71D23?style=for-the-badge" alt="Gitee 国内镜像" /></a>
   </p>
 </div>
 
@@ -31,15 +32,19 @@ ChronoRecall 是一个轻量、简洁、纯本地运行的浏览器自然语言�
 
 ### 方式一：直接下载免编译包（推荐）
 
-1. 前往 [**Releases**](https://github.com/2921323707/ChronoRecall/releases) 页面下载最新的 `ChronoRecall-v1.1.0-chrome-edge.zip` 并解压到本地任意固定目录。
+1. 前往 [**Gitee 国内镜像发行版**](https://gitee.com/julian-chen/chrono-recall/releases)（免翻墙直连）或 [**GitHub Releases**](https://github.com/2921323707/ChronoRecall/releases) 下载最新的 `ChronoRecall-v1.1.0-chrome-edge.zip`，解压到本地固定目录。
 2. 打开 Chrome 访问 `chrome://extensions/`（或 Edge 访问 `edge://extensions/`）。
 3. 开启**开发者模式**，点击**加载已解压的扩展程序**，选择刚才解压出来的文件夹即可。
 
 ### 方式二：从源码本地构建
 
 ```bash
-git clone https://github.com/2921323707/ChronoRecall.git
-cd ChronoRecall
+# 国内免翻墙克隆：
+git clone https://gitee.com/julian-chen/chrono-recall.git
+# 或 GitHub 克隆：
+# git clone https://github.com/2921323707/ChronoRecall.git
+
+cd chrono-recall
 npm install
 npm run build
 ```

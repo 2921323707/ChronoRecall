@@ -1,0 +1,90 @@
+name: Sync to Gitee Mirror
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      publish_release_tag:
+        description: "Optional release tag to build & upload zip to Gitee (e.g. v1.1.0)"
+        required: false
+        default: "v1.1.0"
+
+permissions:
+  contents: read
+
+jobs:
+  mirror-to-gitee:
+    name: Mirror Repo & Release to Gitee
+    runs-on: ubuntu-latest
+    env:
+      GITEE_OWNER: julian-chen
+      GITEE_REPO: chrono-recall
+      GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+
+    steps:
+      - name: Check Gitee Token Secret
+        id: check
+        run: |
+          if [ -z "$GITEE_TOKEN" ]; then
+            echo "GITEE_TOKEN secret is not configured yet; skipping mirror sync gracefully."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout full git history
+        if: steps.check.outputs.ready == 'true'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push branch and tags to Gitee
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          git remote add gitee "https://${GITEE_OWNER}:${GITEE_TOKEN}@gitee.com/${GITEE_OWNER}/${GITEE_REPO}.git" || true
+          git push gitee main --force
+          git push gitee --tags --force
+
+      - name: Setup Node & Build Release Zip (on release or manual dispatch)
+        if: steps.check.outputs.ready == 'true' && (github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.publish_release_tag != ''))
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build and Upload Extension Zip to Gitee Releases
+        if: steps.check.outputs.ready == 'true' && (github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.publish_release_tag != ''))
+        run: |
+          TAG="${{ github.event.release.tag_name || inputs.publish_release_tag }}"
+          ZIP_NAME="ChronoRecall-${TAG}-chrome-edge.zip"
+
+          npm ci
+          npm run build
+          (cd dist && zip -r "../${ZIP_NAME}" .)
+
+          API="https://gitee.com/api/v5/repos/${GITEE_OWNER}/${GITEE_REPO}"
+          RELEASE_ID=$(curl -sS "${API}/releases?access_token=${GITEE_TOKEN}" | jq -r --arg tag "$TAG" '.[] | select(.tag_name == $tag) | .id' | head -n 1)
+
+          if [ -z "$RELEASE_ID" ] || [ "$RELEASE_ID" = "null" ]; then
+            CREATE_RESP=$(curl -sS -X POST "${API}/releases" \
+              -F "access_token=${GITEE_TOKEN}" \
+              -F "tag_name=${TAG}" \
+              -F "target_commitish=main" \
+              -F "name=ChronoRecall ${TAG} — 免编译即装扩展包" \
+              -F "body=轻量、简洁、纯本地运行的 Chrome / Edge 自然语言历史记录检索小工具（MIT 协议）。下载下方压缩包解压后，在 chrome://extensions 或 edge://extensions 开启开发者模式加载即可。")
+            RELEASE_ID=$(echo "$CREATE_RESP" | jq -r '.id')
+          fi
+
+          if [ -n "$RELEASE_ID" ] && [ "$RELEASE_ID" != "null" ]; then
+            curl -sS -f -X POST "${API}/releases/${RELEASE_ID}/attach_files" \
+              -F "access_token=${GITEE_TOKEN}" \
+              -F "file=@${ZIP_NAME}"
+            echo "Uploaded ${ZIP_NAME} to Gitee Release ID ${RELEASE_ID}"
+          else
+            echo "Failed to create or locate Gitee Release for ${TAG}"
+            exit 1
+          fi
