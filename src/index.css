@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Pure neutral Zinc surfaces + Default Ocean Blue accent (zero purple) */
+  :root,
+  :root[data-accent="ocean"] {
+    --background: 210 20% 99%;
+    --foreground: 220 14% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 14% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 14% 8%;
+    --primary: 215 86% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 215 16% 95%;
+    --secondary-foreground: 220 12% 16%;
+    --muted: 215 14% 95%;
+    --muted-foreground: 215 10% 44%;
+    --accent: 213 65% 95%;
+    --accent-foreground: 215 76% 30%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 152 69% 36%;
+    --success-foreground: 0 0% 100%;
+    --border: 215 14% 90%;
+    --input: 215 14% 89%;
+    --ring: 215 86% 50%;
+    --radius: 0.75rem;
+  }
+
+  .dark,
+  .dark[data-accent="ocean"] {
+    --background: 220 15% 6.5%;
+    --foreground: 210 15% 96%;
+    --card: 220 14% 9.8%;
+    --card-foreground: 210 15% 96%;
+    --popover: 220 14% 9.8%;
+    --popover-foreground: 210 15% 96%;
+    --primary: 213 90% 60%;
+    --primary-foreground: 220 16% 8%;
+    --secondary: 220 11% 15%;
+    --secondary-foreground: 210 12% 92%;
+    --muted: 220 11% 14%;
+    --muted-foreground: 215 9% 62%;
+    --accent: 214 38% 17%;
+    --accent-foreground: 212 88% 82%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 152 65% 48%;
+    --success-foreground: 220 15% 8%;
+    --border: 220 10% 17.5%;
+    --input: 220 10% 17.5%;
+    --ring: 213 90% 60%;
+  }
+
+  /* Minimalist Monochrome Zinc (shadcn/ui default monochrome) */
+  :root[data-accent="zinc"] {
+    --primary: 240 6% 12%;
+    --primary-foreground: 0 0% 98%;
+    --accent: 240 5% 94%;
+    --accent-foreground: 240 6% 14%;
+    --ring: 240 6% 12%;
+  }
+  .dark[data-accent="zinc"] {
+    --primary: 0 0% 95%;
+    --primary-foreground: 240 6% 10%;
+    --accent: 240 5% 17%;
+    --accent-foreground: 0 0% 92%;
+    --ring: 0 0% 85%;
+  }
+
+  /* Calm Emerald Teal */
+  :root[data-accent="teal"] {
+    --primary: 173 80% 34%;
+    --primary-foreground: 0 0% 100%;
+    --accent: 172 48% 94%;
+    --accent-foreground: 174 75% 24%;
+    --ring: 173 80% 34%;
+  }
+  .dark[data-accent="teal"] {
+    --primary: 171 72% 48%;
+    --primary-foreground: 220 16% 8%;
+    --accent: 174 35% 16%;
+    --accent-foreground: 170 75% 80%;
+    --ring: 171 72% 48%;
+  }
+
+  /* Warm Amber */
+  :root[data-accent="amber"] {
+    --primary: 32 92% 42%;
+    --primary-foreground: 0 0% 100%;
+    --accent: 36 78% 94%;
+    --accent-foreground: 28 82% 28%;
+    --ring: 32 92% 42%;
+  }
+  .dark[data-accent="amber"] {
+    --primary: 36 92% 56%;
+    --primary-foreground: 220 16% 8%;
+    --accent: 32 38% 16%;
+    --accent-foreground: 38 90% 82%;
+    --ring: 36 92% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased selection:bg-primary/15 selection:text-primary;
+  }
+}
