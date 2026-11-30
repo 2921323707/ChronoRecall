@@ -68,6 +68,10 @@ export const SettingsAndImportSheet: React.FC<SettingsAndImportSheetProps> = ({
   const [statusMsg, setStatusMsg] = useState<string>("");
   const [busy, setBusy] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const supportsPageCapture =
+    typeof chrome === "undefined" ||
+    !chrome.runtime?.getManifest ||
+    Boolean(chrome.runtime.getManifest().content_scripts?.length);
 
   const handlePresetChange = (presetId: ProviderPresetId) => {
     const preset = PROVIDER_PRESETS[presetId];
@@ -304,42 +308,46 @@ export const SettingsAndImportSheet: React.FC<SettingsAndImportSheetProps> = ({
 
         <Separator />
 
-        {/* Section D: Privacy & Incremental Capture */}
+        {/* Section D: Privacy & Incremental Capture (Full Edition only) / Save Button */}
         <div className="space-y-3">
-          <div className="flex items-center justify-between">
-            <div className="space-y-0.5">
-              <Label className="text-xs font-medium flex items-center gap-1.5">
-                <ShieldCheck className="h-3.5 w-3.5 text-primary" />
-                新浏览网页自动提取正文摘要
-              </Label>
-              <p className="text-xs text-muted-foreground">
-                使用 Readability 本地提取摘要存入 IndexedDB，绝不上传第三方云端
-              </p>
-            </div>
-            <Switch
-              checked={draft.enableIncrementalCapture}
-              onCheckedChange={(c) =>
-                setDraft({ ...draft, enableIncrementalCapture: c })
-              }
-            />
-          </div>
+          {supportsPageCapture && (
+            <>
+              <div className="flex items-center justify-between">
+                <div className="space-y-0.5">
+                  <Label className="text-xs font-medium flex items-center gap-1.5">
+                    <ShieldCheck className="h-3.5 w-3.5 text-primary" />
+                    新浏览网页自动提取正文摘要
+                  </Label>
+                  <p className="text-xs text-muted-foreground">
+                    使用 Readability 本地提取摘要存入 IndexedDB，绝不上传第三方云端
+                  </p>
+                </div>
+                <Switch
+                  checked={draft.enableIncrementalCapture}
+                  onCheckedChange={(c) =>
+                    setDraft({ ...draft, enableIncrementalCapture: c })
+                  }
+                />
+              </div>
 
-          <div className="space-y-1.5">
-            <Label className="text-xs">隐私过滤域名黑名单（逗号分隔）</Label>
-            <Input
-              value={draft.privacyBlacklist.join(", ")}
-              onChange={(e) =>
-                setDraft({
-                  ...draft,
-                  privacyBlacklist: e.target.value
-                    .split(",")
-                    .map((s) => s.trim())
-                    .filter(Boolean),
-                })
-              }
-              className="h-8 font-mono text-xs"
-            />
-          </div>
+              <div className="space-y-1.5">
+                <Label className="text-xs">隐私过滤域名黑名单（逗号分隔）</Label>
+                <Input
+                  value={draft.privacyBlacklist.join(", ")}
+                  onChange={(e) =>
+                    setDraft({
+                      ...draft,
+                      privacyBlacklist: e.target.value
+                        .split(",")
+                        .map((s) => s.trim())
+                        .filter(Boolean),
+                    })
+                  }
+                  className="h-8 font-mono text-xs"
+                />
+              </div>
+            </>
+          )}
 
           <Button
             size="sm"

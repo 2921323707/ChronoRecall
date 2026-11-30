@@ -24,6 +24,7 @@
     "build:ui": "vite build",
     "build:ext": "esbuild src/extension/background.ts --bundle --format=esm --platform=browser --outfile=dist/background.js && esbuild src/extension/content.ts --bundle --format=iife --platform=browser --outfile=dist/content.js",
     "build": "npm run build:ui && npm run build:ext",
+    "build:cws": "node scripts/build-cws-lite.mjs",
     "preview": "vite preview --port 4173",
     "test": "vitest run"
   },
