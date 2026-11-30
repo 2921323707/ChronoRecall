@@ -79,17 +79,23 @@ function createTransparentSearchPng(size) {
   const halfStroke = size <= 16 ? 1.32 : size <= 32 ? 1.18 : 1.12;
   const samples = 4; // 4x4 supersampling for smooth vector edges
 
+  // For 128px store icon, map artwork into centered 96x96 safe area (16px transparent margin)
+  const pad = size === 128 ? 16 : 0;
+  const drawSpan = size - pad * 2;
+
   for (let y = 0; y < size; y++) {
     const rowOffset = y * (size * 4 + 1);
     raw[rowOffset] = 0; // PNG filter: None
     for (let x = 0; x < size; x++) {
       let cov = 0;
-      for (let sy = 0; sy < samples; sy++) {
-        for (let sx = 0; sx < samples; sx++) {
-          const ux = ((x + (sx + 0.5) / samples) / size) * 24;
-          const uy = ((y + (sy + 0.5) / samples) / size) * 24;
-          const d = sdfClockSearch(ux, uy);
-          if (d <= halfStroke) cov += 1;
+      if (x >= pad && x < size - pad && y >= pad && y < size - pad) {
+        for (let sy = 0; sy < samples; sy++) {
+          for (let sx = 0; sx < samples; sx++) {
+            const ux = (((x - pad) + (sx + 0.5) / samples) / drawSpan) * 24;
+            const uy = (((y - pad) + (sy + 0.5) / samples) / drawSpan) * 24;
+            const d = sdfClockSearch(ux, uy);
+            if (d <= halfStroke) cov += 1;
+          }
         }
       }
       const alpha = Math.round((cov / (samples * samples)) * 255);

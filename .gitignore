@@ -4,6 +4,7 @@ node_modules/
 # Build & Release outputs
 dist/
 release/
+store-assets/
 
 # Logs & Environment
 *.log

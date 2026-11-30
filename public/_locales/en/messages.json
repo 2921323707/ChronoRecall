@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "ChronoRecall — Natural Language History Search"
+  },
+  "extDescription": {
+    "message": "Lightweight, local-first natural language browser history search with relative time parsing and optional LLM boost."
+  },
+  "actionTitle": {
+    "message": "Open ChronoRecall History Side Panel (Alt+H)"
+  },
+  "cmdSidePanelDesc": {
+    "message": "Toggle ChronoRecall history search side panel"
+  }
+}

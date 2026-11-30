@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "ChronoRecall — 自然语言历史记录检索"
+  },
+  "extDescription": {
+    "message": "轻量、简洁、纯本地运行的浏览器自然语言历史记录检索小工具，支持模糊时间解析与可选大模型增强。"
+  },
+  "actionTitle": {
+    "message": "打开 ChronoRecall 历史检索侧边栏 (Alt+H)"
+  },
+  "cmdSidePanelDesc": {
+    "message": "唤起 ChronoRecall 伴随式历史检索侧边栏"
+  }
+}

@@ -1,18 +1,19 @@
 {
   "manifest_version": 3,
-  "name": "ChronoRecall — AI 自然语言历史记录检索",
+  "default_locale": "en",
+  "name": "__MSG_extName__",
   "short_name": "ChronoRecall",
-  "version": "1.1.0",
-  "description": "用自然语言与大模型秒级检索现有存量与未来浏览历史：支持相对日期/深夜时段拆解、中英跨语种概念联想与伴随侧边栏。",
+  "version": "1.1.1",
+  "description": "__MSG_extDescription__",
   "permissions": [
     "history",
     "storage",
     "sidePanel",
-    "favicon",
-    "tabs"
+    "favicon"
   ],
   "host_permissions": [
-    "<all_urls>"
+    "http://*/*",
+    "https://*/*"
   ],
   "icons": {
     "16": "icons/icon-16.png",
@@ -21,7 +22,7 @@
     "128": "icons/icon-128.png"
   },
   "action": {
-    "default_title": "打开 ChronoRecall AI 历史侧边栏 (Alt+H)",
+    "default_title": "__MSG_actionTitle__",
     "default_icon": {
       "16": "icons/icon-16.png",
       "32": "icons/icon-32.png",
@@ -40,7 +41,7 @@
         "default": "Alt+H",
         "mac": "Alt+H"
       },
-      "description": "唤起 ChronoRecall 伴随式历史检索侧边栏"
+      "description": "__MSG_cmdSidePanelDesc__"
     }
   },
   "background": {
@@ -57,7 +58,7 @@
   "web_accessible_resources": [
     {
       "resources": ["_favicon/*"],
-      "matches": ["<all_urls>"],
+      "matches": ["http://*/*", "https://*/*"],
       "extension_ids": ["*"]
     }
   ]
