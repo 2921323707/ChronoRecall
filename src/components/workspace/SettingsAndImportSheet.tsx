@@ -405,7 +405,7 @@ export const SettingsAndImportSheet: React.FC<SettingsAndImportSheetProps> = ({
             className="w-full text-xs gap-1.5"
           >
             <Upload className="h-3.5 w-3.5" />
-            导入 Google Takeout History.json（突破 90 天限制）
+            导入 Google Takeout History.json
           </Button>
         </div>
 
